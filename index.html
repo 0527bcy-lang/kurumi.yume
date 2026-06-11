@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>쿠루미 유메 - 나무위키 스타일 프로필</title>
+    <style>
+        /* 기본 초기화 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #373a3c;
+            background-color: #ffffff;
+            padding: 15px;
+        }
+
+        /* 메인 컨테이너 */
+        .wiki-container {
+            max-width: 768px;
+            margin: 0 auto;
+        }
+
+        /* 문서 제목 */
+        .wiki-title {
+            font-size: 32px;
+            font-weight: normal;
+            border-bottom: 1px solid #bbb;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* 분류 박스 */ 
+        .wiki-category-box {
+            border: 1px solid #ccc;
+            background: #fdfdfd;
+            padding: 6px 10px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .wiki-category-box span { font-weight: bold; }
+        .wiki-category-box a { color: #0275d8; text-decoration: none; }
+
+        /* =======================================================
+           상단 둘러보기 틀 (빌런 연합 / 초현실 해방 전선 스타일)
+           ======================================================= */
+        .wiki-nav-frame {
+            width: 100%;
+            border: 2px solid #000000;
+            font-size: 13px;
+            margin-bottom: 20px;
+            background-color: #000000;
+        }
+        .nav-header-main {
+            background: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .nav-toggle-btn {
+            background: #ffffff;
+            color: #373a3c;
+            text-align: center;
+            padding: 4px;
+            font-size: 12px;
+            border-top: 1px solid #000000;
+            border-bottom: 1px solid #000000;
+            cursor: pointer;
+            user-select: none;
+        }
+        /* 처음 웹사이트 방문 시 접힌 상태를 위해 display: none 설정 */
+        .nav-body-content {
+            display: none; 
+            background: #ffffff;
+        }
+        .nav-section-title {
+            background: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 5px;
+            font-weight: bold;
+            font-size: 13px;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+        .nav-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+        .nav-table th {
+            background: #111111;
+            color: #ffffff;
+            padding: 6px 4px;
+            border: 1px solid #000000;
+            font-size: 12px;
+            width: 100px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .nav-table td {
+            background: #ffffff;
+            padding: 6px 10px;
+            border: 1px solid #000000;
+            font-size: 13px;
+            color: #373a3c;
+        }
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            width: 100%;
+            text-align: center;
+        }
+        .nav-grid-item {
+            padding: 6px;
+            border: 1px solid #000000;
+            font-size: 13px;
+        }
+        .nav-link { color: #0275d8; text-decoration: none; }
+        .nav-link.highlight { font-weight: bold; }
+
+        /* 캐릭터 인포박스 - 연보라색(#B19CD9) 적용 */
+        .infobox-frame {
+            border: 2px solid #B19CD9;
+            padding: 3px;
+            background-color: #ffffff;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+        .infobox {
+            width: 100%;
+            border: 1px solid #dbdbdb; 
+            border-collapse: collapse;
+            font-size: 14px;
+            background: #ffffff;
+        }
+        .infobox th, .infobox td {
+            border: 1px solid #dbdbdb;
+            padding: 9px;
+        }
+        .infobox .title-cell {
+            background-color: #B19CD9; 
+            color: #ffffff;
+            font-size: 20px;
+            text-align: center;
+            padding: 12px;
+        }
+        .infobox .title-cell .sub-lang {
+            font-size: 12px;
+            display: block;
+            margin-top: 4px;
+            color: #f3e5f5;
+        }
+        .infobox .image-cell {
+            text-align: center;
+            padding: 0;
+            background: #f9f9f9;
+        }
+        .infobox .image-cell img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .infobox .attr-name {
+            background-color: #B19CD9 !important;
+            color: #ffffff !important;
+            font-weight: bold;
+            width: 30%;
+            text-align: center;
+        }
+
+        /* 대사/인용 상자 - 연보라색(#B19CD9) 적용 */
+        .quote-box {
+            border: 1px solid #ccc;
+            border-left: 5px solid #B19CD9; 
+            background-color: #f8f7ff;
+            padding: 15px;
+            margin: 5px 0 15px 0;
+        }
+        .quote-line-main { font-size: 16px; font-weight: bold; color: #111; line-height: 1.5; }
+        .quote-line-sub { font-size: 13px; font-weight: normal; color: #555; line-height: 1.5; margin-top: 4px; }
+
+        /* 접기/펼치기 및 스포일러 */
+        .section-wrapper { margin-bottom: 12px; border: 1px solid #ccc; }
+        .section-toggle-btn {
+            background-color: #f5f5f5;
+            padding: 10px 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+        }
+        .section-toggle-btn::after { content: '[ 펼치기 / 접기 ]'; font-size: 12px; font-weight: normal; color: #777; }
+        .section-body { padding: 15px; border-top: 1px solid #ccc; display: block; }
+        
+        .spoiler-wrapper { border: 2px solid #fa5252; }
+        .spoiler-btn { background-color: #fff5f5; color: #e03131; }
+        .spoiler-btn::after { content: '[ 내용 보기 ]'; color: #e03131; }
+        .spoiler-warning-text { font-size: 12px; color: #e03131; font-weight: normal; margin-top: 2px; }
+        .spoiler-body { display: none; background-color: #fff; }
+
+        /* 본문 텍스트 */
+        .wiki-text p { margin-bottom: 14px; text-align: justify; font-size: 14.5px; line-height: 1.7; }
+        .wiki-text ul { padding-left: 20px; margin-bottom: 14px; font-size: 14.5px; }
+        .wiki-text li { margin-bottom: 6px; }
+        .coral-tag { background-color: #f3e5f5; color: #B19CD9; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .footnote { color: #0275d8; font-size: 11px; vertical-align: super; cursor: pointer; font-weight: bold; }
+        .footnote-popup { display: none; position: absolute; background: #373a3c; color: #fff; padding: 6px 10px; border-radius: 4px; font-size: 12px; z-index: 100; }
+        
+        /* 하단 각주 영역 */
+        .loop-box { margin-top: 15px; border-top: 2px solid #ccc; padding-top: 15px; }
+        .loop-list { list-style: none; padding-left: 5px; font-size: 13.5px; }
+        .loop-num { color: #0275d8; font-weight: bold; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="wiki-container">
+    <h1 class="wiki-title">쿠루미 유메</h1>
+
+    <div class="wiki-category-box">
+        <span>분류</span>: <a href="#">나의 히어로 아카데미아/등장인물</a> | <a href="#">빌런</a> | <a href="#">초현실 해방 전선</a>
+    </div>
+
+    <div class="wiki-nav-frame">
+        <div class="nav-header-main">빌런 연합</div>
+        <div class="nav-toggle-btn" onclick="toggleNavBody()">[ 펼치기 · 접기 ]</div>
+        <div class="nav-body-content" id="nav-body">
+            <div class="nav-section-title">수뇌부</div>
+            <table class="nav-table">
+                <tr>
+                    <td colspan="4" style="text-align: center;"><a href="#" class="nav-link">올 포 원</a></td>
+                </tr>
+            </table>
+            <div class="nav-grid">
+                <div class="nav-grid-item"><a href="#" class="nav-link">시가라키 토무라</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">쿠로기리</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">기란</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">닥터</a></div>
+            </div>
+
+            <div class="nav-section-title">개벽행동대</div>
+            <div class="nav-grid">
+                <div class="nav-grid-item"><a href="#" class="nav-link">다비</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">토가 히미코</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">스피너</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">트와이스</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">마그네</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">Mr. 컴프레스</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">머스타드</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">머스큘러</a></div>
+            </div>
+            <table class="nav-table">
+                <tr>
+                    <td style="text-align: center;"><a href="#" class="nav-link">문 피시</a></td>
+                </tr>
+            </table>
+
+            <div class="nav-section-title">그 외</div>
+            <div class="nav-grid">
+                <div class="nav-grid-item"><a href="#" class="nav-link">노무무</a><br>(대 올마이트 노무무)</div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">하이엔드</a><br>(후드)</div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">72명 가량의 잡범들</a></div>
+                <div class="nav-grid-item"><a href="#" class="nav-link">내통자</a></div>
+            </div>
+
+            <div class="nav-section-title">초현실 해방 전선</div>
+            <table class="nav-table">
+                <tr>
+                    <th>정보연대</th>
+                    <td>&lt;CARMINE&gt; <a href="#" class="nav-link highlight">쿠루미 유메</a> 소속</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="infobox-frame">
+        <table class="infobox">
+            <tr>
+                <th colspan="2" class="title-cell">
+                    쿠루미 유메
+                    <span class="sub-lang">胡桃 夢 (クルミゆめ)</span>
+                </th>
+            </tr>
+            <tr>
+                <td colspan="2" class="image-cell">
+                    <img src="https://lost-brown-djeksteb.edgeone.app/IMG_1208.jpeg" alt="쿠루미 유메 프로필 이미지">
+                </td>
+            </tr>
+            <tr><td class="attr-name">본명</td><td>쿠루미 유메 (胡桃 夢)</td></tr>
+            <tr><td class="attr-name">출생</td><td>7월 18일 (21세)</td></tr>
+            <tr><td class="attr-name">신체</td><td>158cm<span class="footnote" onclick="showPopup(event, '남들한테는 160이라 말하고 다닌다.')">[①]</span></td></tr>
+            <tr><td class="attr-name">성별</td><td>여성</td></tr>
+            <tr><td class="attr-name">좋아하는 것</td><td>드라마</td></tr>
+            <tr><td class="attr-name">싫어하는 것</td><td>비효율<span class="footnote" onclick="showPopup(event, '비효율적인 사람을 보면 소름이 돋을 정도로 싫어한다.')">[②]</span></td></tr>
+            <tr><td class="attr-name">소속</td><td>이능력 해방군 → 초현실 해방 전선<br>(개벽행동대 정보연대 &lt;CARMINE&gt;)</td></tr>
+            <tr><td class="attr-name">빌런 위험도</td><td>C<span class="footnote" onclick="showPopup(event, '미래 예지 말고는 별 쓸데가 없다는 이유.')">[③]</span></td></tr>
+            <tr><td class="attr-name">개성</td><td>미래 예지</td></tr>
+        </table>
+    </div>
+
+    <div class="wiki-text">
+        <div class="section-wrapper">
+            <div class="section-toggle-btn" onclick="toggleSection('sec-1')">1. 개요</div>
+            <div class="section-body" id="sec-1">
+                <div class="quote-box">
+                    <div class="quote-line-main">頭ちょっとは使えよ. 効率よくな.</div>
+                    <div class="quote-line-sub">대가리 좀 굴려봐, 효율적이게 말야.</div>
+                </div>
+                <p>만화 《나의 히어로 아카데미아》에 나오는 빌런측 서포터.</p>
+                <p>연핑크색 긴 백발에 끝쪽에 보라색 그라데이션이 들어가 있는 외모가 특징이다. 평소 전혀 꾸미고 다니지 않다가 이능력 해방군 동료의 조언을 듣고 그라데이션 염색을 시도했다. 1인칭은 와타시(私)를 사용하며 이미지 컬러는 바이올렛이다. 남들이 보기에는 성격이 꽤 안 좋은 편에 속한다.<span class="footnote" onclick="showPopup(event, '대가리 굴리라는 말을 리 디스트로와 시가라키 토무라에게 말할 정도로 깡있는 성격에 막말을 일삼는다.')">[④]</span></p>
+            </div>
+        </div>
+
+        <div class="section-wrapper spoiler-wrapper">
+            <div class="section-toggle-btn spoiler-btn" onclick="toggleSection('sec-2')">
+                <div>2. 작중 행적 <div class="spoiler-warning-text">⚠️ 본 단락은 작품의 결말 및 핵심 스포일러를 포함하고 있습니다.</div></div>
+            </div>
+            <div class="section-body spoiler-body" id="sec-2">
+                <p><b>2.1 데이카의 참변 편</b><br>시가라키 토무라의 공격 여파로 인해 완전히 붕괴된 건물 잔해 속에서 유유히 빠져나오는 모습으로 첫 등장한다. 최고 지도자인 리 디스트로의 양쪽 다리마저 처참하게 붕괴된 것을 목격하고는 '역시 우리 쪽 리더는 믿을 만한 게 못 된다'라고 냉소적으로 생각하며 먼지를 털고 전장을 이탈한다. 애초부터 리 디스트로의 역량을 신뢰하지 않았던 것으로 보이며, 붕괴라는 절대적인 파괴력을 순수한 파워로 어떻게 이기겠냐는 지극히 현실적이고 효율적인 아군 평가를 내린다. 전장 이탈 후 다친 상처를 스스로 지혈하던 도중, 시가라키 토무라를 직접 대면하러 이동 중이던 다비와 조우했을 것으로 추정된다.</p>
+                
+                <p><b>2.2 인턴 재개 편</b><br>데이카 시 전투가 완전히 종결된 이후 다비와 본격적으로 안면을 트게 된다. 대화를 나누며 서로가 품고 있는 대의와 궁극적인 행동 목적에서 기묘한 유사성을 발견하게 되고, 이를 계기 삼아 급속도로 친밀한 관계로 발전한다.</p>
+                
+                <p><b>2.3 최종결전 편</b><br>최종 전장의 브리핑이 모두 마무리되자, 그동안 가깝게 지내왔던 다비를 멀리서 조용히 바라본다. 본인의 개성인 미래 예지로 이미 다가올 결말과 모든 흐름을 다 내다본 상태였음에도 불구하고, '어쩌면' 하는 일말의 호기심과 궁금증을 가진 채 현상을 지켜본다.</p>
+                <p>최종전이 끝나고 다비가 끝내 사망하자, 더 이상 자신의 삶에서 아무런 의미도 찾지 못하겠다는 태도를 취한다. 토도로키 쇼토가 만들어낸 눈을 쓸쓸하게 만지작거리다가, 근처에 있는 바다를 향해 홀로 걸어 들어간다. 남의 손에 허망하게 죽기보다는 스스로 생을 마감하는 길을 택하며 비극적인 자결로 최후를 맞이한다.<span class="footnote" onclick="showPopup(event, '다비와 해방전선이 없는 삶은 재미가 없으니 남에 손에 죽기전에 자결한 걸로 보인다.')">[⑤]</span></p>
+            </div>
+        </div>
+
+        <div class="section-wrapper">
+            <div class="section-toggle-btn" onclick="toggleSection('sec-3')">3. 특징 및 능력</div>
+            <div class="section-body" id="sec-3">
+                <p><b>3.1 효율주의</b><br>모든 행동과 사고방식에서 효율을 극단적일 정도로 중요하게 여긴다. 이러한 성향은 본인이 가진 개성의 메커니즘과도 깊은 연관이 있는 듯하다. 미래를 단순히 수동적으로 받아들이고 순응하기보다는, 미리 들여다본 미래의 결과값에 자기 자신과 주변 상황을 억지로 들이맞추려는 능동적인 행동 양식에 가깝다.<span class="footnote" onclick="showPopup(event, '미래를 순응하듯 행동하기보단 본 미래를 자신이 맞추려고 하는 거에 가깝다.')">[⑥]</span> 이 때문에 매사 비효율적으로 움직이거나 답답하게 구는 사람을 보면 생리적으로 소름이 돋아날 만큼 혐오한다.</p>
+                <p><b>3.2 개성: 미래 예지</b><br>말 그대로 앞으로 일어날 일을 미리 내다보는 강력한 서포트 계열 이능이다. 그러나 쿠루미 유메 본인은 미래를 미리 알아내는 것 외에는 직접적인 전투나 실전에서 별다른 쓸모가 없는 개성이라며 다소 냉정하게 평가절하하는 모습을 보인다.</p>
+            </div>
+        </div>
+
+        <div class="section-wrapper">
+            <div class="section-toggle-btn" onclick="toggleSection('sec-4')">4. 기타</div>
+            <div class="section-body" id="sec-4">
+                <ul>
+                    <li>평소 토가 히미코, 트와이스와 셋이서 모여 다비의 뒷담화 아닌 뒷담화를 비공식적으로 여러 번 나누며 시간을 보내곤 했다.</li>
+                    <li>가족사로는 과거 고등학생 시절에 부모와 완전히 사별했던 아픈 과거를 지니고 있다.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section-wrapper">
+            <div class="section-toggle-btn" onclick="toggleSection('sec-5')">둘러보기</div>
+            <div class="section-body" id="sec-5">
+                <ul>
+                    <li>[①] 실제 프로필상 신장은 158cm이지만 남들 앞에서는 160cm라고 당당하게 말하고 다닌다.</li>
+                    <li>[②] 성격상 비효율적인 인간이나 행동을 보면 소름이 돋을 정도로 극도로 싫어하는 성향이다.</li>
+                    <li>[③] 미래를 예지하는 능력 자체는 탁월하나 직접적인 전투 기여도가 낮아 위험도는 C등급에 체류한다.</li>
+                    <li>[④] 리더인 리 디스트로나 최고 권력자인 시가라키 토무라에게도 정면에서 "대가리 좀 굴려라"라고 직설을 뱉을 만큼 엄청난 배짱과 독설 섞인 막말 성격을 가졌다.</li>
+                    <li>[⑤] 자신에게 큰 의미였던 다비와 해방전선이 완전히 붕괴한 세상에선 삶의 유희를 느끼지 못해 타인에게 토벌당하기 전 자결을 선택했다.</li>
+                    <li>[⑥] 예지된 미래에 끌려다니기보다, 자신이 확인한 미래의 상황을 실현하기 위해 현실의 판을 짜 맞추는 극단적 효율 행동을 대변한다.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="loop-box">
+            <ul class="loop-list">
+                <li><span class="loop-num">[①]</span> 남들한테는 160이라 말하고 다닌다.</li>
+                <li><span class="loop-num">[②]</span> 비효율적인 사람을 보면 소름이 돋을 정도로 싫어한다.</li>
+                <li><span class="loop-num">[③]</span> 미래 예지 말고는 별 쓸데가 없다는 이유.</li>
+                <li><span class="loop-num">[④]</span> 대가리 굴린라는 말을 리 디스트로와 시가라키 토무라에게 말할 정도로 깡있는 성격에 막말을 일삼는다.</li>
+                <li><span class="loop-num">[⑤]</span> 다비와 해방전선이 없는 삶은 재미가 없으니 남에 손에 죽기전에 자결한 걸로 보인다.</li>
+                <li><span class="loop-num">[⑥]</span> 미래를 순응하듯 행동하기보단 본 미래를 자신이 맞추려고 하는 거에 가깝다.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div id="popup" class="footnote-popup"></div>
+
+<script>
+    // 상단 둘러보기 전용 토글 함수 (기본 접힘 상태 제어)
+    function toggleNavBody() {
+        var body = document.getElementById("nav-body");
+        var currentDisplay = window.getComputedStyle(body).display;
+        body.style.display = (currentDisplay === "none") ? "block" : "none";
+    }
+
+    // 일반 섹션 토글 함수
+    function toggleSection(id) {
+        var section = document.getElementById(id);
+        var currentDisplay = window.getComputedStyle(section).display;
+        section.style.display = (currentDisplay === "none") ? "block" : "none";
+    }
+
+    // 각주 레이어 팝업 기능
+    function showPopup(event, text) {
+        event.stopPropagation(); 
+        var popup = document.getElementById("popup");
+        popup.innerText = text;
+        popup.style.display = "block";
+        popup.style.left = (event.pageX + 10) + "px";
+        popup.style.top = (event.pageY + 10) + "px";
+    }
+    
+    document.addEventListener("click", function() {
+        document.getElementById("popup").style.display = "none";
+    });
+</script>
+
+</body>
+</html>
